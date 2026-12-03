@@ -9,7 +9,7 @@ function numSeqs(text){ // returns list of numbers parsed from number-word runs
   const flush=()=>{if(any)out.push(total+cur);cur=0;total=0;any=false;};
   cur=0;
   for(const t of toks){
-    if(t in W){if(any&&cur%100>=10&&W[t]>=10)flush();cur+=W[t];any=true;}
+    if(t in W){if(any&&W[t]>=10&&cur%100!==0)flush();cur+=W[t];any=true;}
     else if(t==='hundred'&&any){cur*=100;}
     else if(t==='thousand'&&any){total+=cur*1000;cur=0;}
     else if(t==='and'&&any){}
